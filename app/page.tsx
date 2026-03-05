@@ -1,9 +1,8 @@
 import { headers } from "next/headers";
 
 export default async function Page() {
-  const headersList = headers();
+  const headersList = await headers();
 
-  // Prefer Vercel's forwarded header
   const ip =
     headersList.get("x-vercel-forwarded-for") ||
     headersList.get("x-forwarded-for") ||
